@@ -1,0 +1,316 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Variables globales de Zent ── */
+:root {
+  --fondo-base: #0d0d1a;
+  --fondo-card: rgba(255, 255, 255, 0.04);
+  --borde-card: rgba(255, 255, 255, 0.08);
+  --texto-primario: #f1f5f9;
+  --texto-secundario: #94a3b8;
+  /* --acento es la variable que el selector de color de ajustes modifica en tiempo real */
+  --acento:          #6366f1;
+  --acento-claro:    #8b5cf6;   /* versión más clara para gradientes */
+  --acento-primario: #6366f1;
+  --acento-secundario: #8b5cf6;
+  --acento-cian: #06b6d4;
+  --acento-exito: #10b981;
+  --acento-error: #f43f5e;
+  --acento-ambar: #f59e0b;
+}
+
+/* ── Reset y base global ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--fondo-base);
+  color: var(--texto-primario);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ── Barra de scroll personalizada ── */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0d1a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #6366f1, #8b5cf6);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #8b5cf6, #06b6d4);
+}
+
+/* ── Selección de texto ── */
+::selection {
+  background: rgba(99, 102, 241, 0.3);
+  color: #fff;
+}
+
+/* ── Componentes reutilizables con @layer ── */
+@layer components {
+
+  /* Tarjeta con efecto vidrio (glassmorphism) */
+  .tarjeta-vidrio {
+    @apply rounded-2xl border border-white/[0.08] backdrop-blur-xl;
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+
+  .tarjeta-vidrio-hover {
+    @apply tarjeta-vidrio transition-all duration-300 cursor-pointer;
+  }
+  .tarjeta-vidrio-hover:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(99, 102, 241, 0.3);
+    box-shadow: 0 8px 32px rgba(99, 102, 241, 0.15), inset 0 1px 0 rgba(255,255,255,0.15);
+    transform: translateY(-2px);
+  }
+
+  /* Botón primario con gradiente — usa la variable de acento */
+  .btn-primario {
+    @apply relative px-6 py-3 rounded-xl font-semibold text-white text-sm transition-all duration-200 overflow-hidden;
+    background: linear-gradient(135deg, var(--acento), var(--acento-claro));
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--acento) 40%, transparent);
+  }
+  .btn-primario:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px color-mix(in srgb, var(--acento) 50%, transparent);
+  }
+  .btn-primario:active {
+    transform: translateY(0);
+  }
+
+  /* Botón secundario con borde */
+  .btn-secundario {
+    @apply px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-200 border;
+    color: var(--acento-claro);
+    border-color: color-mix(in srgb, var(--acento) 30%, transparent);
+    background: color-mix(in srgb, var(--acento) 8%, transparent);
+  }
+  .btn-secundario:hover {
+    background: color-mix(in srgb, var(--acento) 15%, transparent);
+    border-color: color-mix(in srgb, var(--acento) 50%, transparent);
+    transform: translateY(-1px);
+  }
+
+  /* Botón de peligro */
+  .btn-peligro {
+    @apply px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-200;
+    background: linear-gradient(135deg, #f43f5e, #fb7185);
+    color: white;
+    box-shadow: 0 4px 15px rgba(244, 63, 94, 0.3);
+  }
+  .btn-peligro:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(244, 63, 94, 0.4);
+  }
+
+  /* Input y Select premium */
+  .input-premium {
+    @apply w-full px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 outline-none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #f1f5f9;
+  }
+  .input-premium::placeholder {
+    color: rgba(148, 163, 184, 0.6);
+  }
+  .input-premium:focus {
+    background: color-mix(in srgb, var(--acento) 8%, transparent);
+    border-color: color-mix(in srgb, var(--acento) 50%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--acento) 15%, transparent);
+  }
+
+  /* Los <select> nativos ignoran rgba() en algunos navegadores — forzamos color sólido */
+  select.input-premium {
+    background-color: #13132a;
+    color: #f1f5f9;
+    cursor: pointer;
+  }
+  select.input-premium:focus {
+    background-color: #0f0f24;
+  }
+  /* Opciones del desplegable: fondo y texto claros para todos los navegadores */
+  select.input-premium option {
+    background-color: #1a1a35;
+    color: #f1f5f9;
+  }
+
+  /* Etiqueta de formulario */
+  .etiqueta {
+    @apply block text-xs font-semibold uppercase tracking-wider mb-2;
+    color: rgba(148, 163, 184, 0.8);
+  }
+
+  /* Badge de estado */
+  .badge {
+    @apply inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .badge-exito {
+    @apply badge;
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+  }
+  .badge-error {
+    @apply badge;
+    background: rgba(244, 63, 94, 0.15);
+    color: #fb7185;
+    border: 1px solid rgba(244, 63, 94, 0.2);
+  }
+  .badge-ambar {
+    @apply badge;
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.2);
+  }
+  .badge-zent {
+    @apply badge;
+    background: color-mix(in srgb, var(--acento) 15%, transparent);
+    color: var(--acento-claro);
+    border: 1px solid color-mix(in srgb, var(--acento) 20%, transparent);
+  }
+
+  /* Texto con gradiente */
+  .texto-gradiente {
+    background: linear-gradient(135deg, var(--acento), var(--acento-claro), #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .texto-gradiente-inverso {
+    background: linear-gradient(135deg, #06b6d4, var(--acento-claro), var(--acento));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Skeleton loader animado */
+  .skeleton {
+    @apply rounded-lg;
+    background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Divisor con gradiente */
+  .divisor-gradiente {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.5), transparent);
+  }
+
+  /* Orbe de fondo decorativo */
+  .orbe {
+    @apply absolute rounded-full pointer-events-none;
+    filter: blur(80px);
+    opacity: 0.15;
+  }
+}
+
+/* ── Animaciones extras ── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes deslizarDerecha {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes escalaDentro {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animar-aparecer  { animation: aparecer       0.4s ease-out forwards; }
+.animar-deslizar  { animation: deslizarDerecha 0.4s ease-out forwards; }
+.animar-escala    { animation: escalaDentro    0.3s ease-out forwards; }
+.animar-flotar    { animation: flotar 3s ease-in-out infinite; }
+
+/* ── Fondo con partículas ambientales ── */
+.fondo-app {
+  background:
+    radial-gradient(ellipse 80% 50% at 20% -20%, rgba(99, 102, 241, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(139, 92, 246, 0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 30% at 50% 50%, rgba(6, 182, 212, 0.05) 0%, transparent 60%),
+    #0d0d1a;
+  min-height: 100vh;
+}
+
+/* ── Sidebar de navegación ── */
+.sidebar {
+  @apply fixed left-0 top-0 h-full z-40 flex flex-col;
+  width: 240px;
+  background: rgba(13, 13, 26, 0.95);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+}
+
+/* ── Responsive: sidebar colapsado en móvil ── */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  .sidebar.abierto {
+    transform: translateX(0);
+  }
+}
+
+/* ── Barra de progreso personalizada ── */
+.barra-progreso {
+  @apply w-full rounded-full overflow-hidden;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.barra-progreso-relleno {
+  @apply h-full rounded-full transition-all duration-700;
+  background: linear-gradient(90deg, var(--acento), var(--acento-claro));
+}
+
+/* ── Transición de páginas ── */
+.pagina-transicion {
+  animation: aparecer 0.4s ease-out;
+}
+
+/* ── Tooltip ── */
+.tooltip {
+  @apply absolute z-50 px-3 py-1.5 rounded-lg text-xs font-medium pointer-events-none whitespace-nowrap;
+  background: rgba(15, 15, 30, 0.95);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
